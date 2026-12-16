@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login — Green Valley School</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600;700&display="stylesheet" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="section container" style="max-width:420px">
+  <h1>Login</h1>
+  <p style="color:var(--muted)">Demo only — no real password is stored or checked.</p>
+  <form id="loginForm" class="card">
+    <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" placeholder="any@example.com"></div>
+    <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" placeholder="anything"></div>
+    <div class="field"><label for="role">View as role</label>
+      <select id="role"><option value="admin">Admin</option><option value="teacher">Teacher</option><option value="student">Student</option><option value="parent">Parent</option></select>
+    </div>
+    <button class="btn btn-primary" type="submit">Enter dashboard</button>
+  </form>
+  <p>New here? <a href="signup.html">Sign up</a></p>
+</main>
+<script src="js/data.js"></script>
+<script>
+document.getElementById('loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  sessionStorage.setItem('sms_role', document.getElementById('role').value);
+  location.href = 'app.html';
+});
+</script>
+</body>
+</html>

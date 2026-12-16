@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up — Green Valley School</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="section container" style="max-width:420px">
+  <h1>Sign up</h1>
+  <p style="color:var(--muted)">Demo only — we never collect real passwords or card details.</p>
+  <form id="signupForm" class="card">
+    <div class="field"><label for="s-school">School name</label><input id="s-school" required></div>
+    <div class="field"><label for="s-email">Email</label><input id="s-email" type="email" required></div>
+    <div class="field"><label for="s-plan">Plan</label><select id="s-plan"><option>Growth — PKR 6,000 / month</option></select></div>
+    <button class="btn btn-primary" type="submit">Create demo tenant</button>
+  </form>
+</main>
+<script src="js/data.js"></script>
+<script>
+document.getElementById('signupForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const school = document.getElementById('s-school').value.trim();
+  if(!school){ alert('School name is required'); return; }
+  Store.create('tenants', {name:school, planId:1, status:'Active'});
+  sessionStorage.setItem('sms_role','admin');
+  location.href = 'app.html';
+});
+</script>
+</body>
+</html>

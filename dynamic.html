@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make it dynamic — Green Valley School</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header"><div class="container row">
+  <a class="brand" href="index.html">Green Valley School</a>
+  <a class="btn btn-primary" href="app.html">Back to dashboard</a>
+</div></header>
+<main class="section container">
+  <h1>Do you want to make this DYNAMIC?</h1>
+  <p>Right now, every student, fee and exam record lives only in this browser’s localStorage. Clear the browser and the data is gone; another user cannot see your changes.</p>
+  <h2>The next step: Python and PostgreSQL</h2>
+  <ol>
+    <li>Replace <code>js/data.js</code> with a Python (Flask) REST API — the screens already call <code>list, get, create, update, remove</code>, so only the storage layer changes.</li>
+    <li>Create a PostgreSQL database with tables for every module (students, users, fees, and so on).</li>
+    <li>Add real logins with hashed passwords and sessions, so admin, teacher, student and parent each see their own data.</li>
+    <li>Run the app on a live server so many users work on the same data at once.</li>
+    <li>Move the audit log and fee totals to the server so they are always correct and tamper-proof.</li>
+  </ol>
+  <p><a class="btn btn-primary" href="app.html">Return to dashboard</a></p>
+</main>
+</body>
+</html>

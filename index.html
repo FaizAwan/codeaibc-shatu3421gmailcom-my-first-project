@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Valley School — School Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container row">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9l9-5 9 5v10l-9 5-9-5V9z" stroke="var(--primary)" stroke-width="2" fill="none"/><path d="M8 13l3 3 5-6" stroke="var(--primary)" stroke-width="2" fill="none"/></svg>
+      Green Valley School
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="pricing.html">Pricing</a>
+    </nav>
+    <a class="btn btn-primary" href="login.html">Login</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Run your whole school from one calm dashboard</h1>
+    <p>Students, attendance, fees, exams and staff — organised, accurate and always up to date.</p>
+    <p><a class="btn btn-primary" href="signup.html">Start free demo</a> <a class="btn btn-ghost" href="pricing.html">See pricing</a></p>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card"><h3>Students and parents</h3><p>Full profiles, admissions, guardians and class placement.</p></div>
+      <div class="card"><h3>Attendance</h3><p>Daily student and staff attendance with automatic percentage calculation.</p></div>
+      <div class="card"><h3>Fees and challans</h3><p>Fee structures, challans and payments with correct running totals.</p></div>
+      <div class="card"><h3>Exams and results</h3><p>Marks entry and result cards computed from real data.</p></div>
+      <div class="card"><h3>Operations</h3><p>Library, transport routes, hostel, events and certificates.</p></div>
+      <div class="card"><h3>Administration</h3><p>Users, roles, branches, notifications and a read-only audit log.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <h2>About</h2>
+    <p>Green Valley School is a demo of a complete school management system. This front end runs entirely in your browser: every change is saved to this browser’s local storage, so nothing is sent anywhere.</p>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <h2>Services</h2>
+    <p>Admissions processing, attendance tracking, fee collection, exam management, payroll, transport and hostel management, and multi-branch administration.</p>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <h2>Contact us</h2>
+    <form class="card" id="contactForm" style="max-width:480px">
+      <div class="field"><label for="c-name">Name</label><input id="c-name" required></div>
+      <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" required></div>
+      <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" rows="4" required></textarea></div>
+      <button class="btn btn-primary" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">Green Valley School — demo front end. Data stays in your browser.</div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
