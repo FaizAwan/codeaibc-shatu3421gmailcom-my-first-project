@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terra &amp; Key — Find your place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container row">
+    <a class="brand" href="index.html">Terra &amp; Key</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Listings</a>
+      <a href="index.html#agents">Agents</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="#contact">Book a visit</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">Homes, apartments &amp; plots</p>
+    <h1>Find a place you'll love to live in</h1>
+    <p class="lede">Hand-picked listings in Lahore, Karachi and Islamabad. Verified owners, honest prices, no hidden fees.</p>
+  </div>
+</section>
+
+<main class="container section">
+  <section aria-label="Search and filters">
+    <div class="filter-bar card">
+      <div class="field"><label for="f-search">Search</label>
+        <input id="f-search" type="search" placeholder="Title, area or keyword…"></div>
+      <div class="field"><label for="f-city">City</label>
+        <select id="f-city"><option value="">All cities</option></select></div>
+      <div class="field"><label for="f-type">Type</label>
+        <select id="f-type"><option value="">All types</option><option>House</option><option>Apartment</option><option>Plot</option><option>Villa</option></select></div>
+      <div class="field"><label for="f-beds">Bedrooms</label>
+        <select id="f-beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+      <div class="field"><label for="f-max">Max price (PKR)</label>
+        <select id="f-max"><option value="">No limit</option><option value="10000000">Up to 1 crore</option><option value="25000000">Up to 2.5 crore</option><option value="50000000">Up to 5 crore</option></select></div>
+      <button class="btn btn-ghost" id="f-reset" type="button">Reset</button>
+    </div>
+    <p id="result-count" class="muted" role="status"></p>
+    <div id="listings" class="grid" aria-live="polite"></div>
+  </section>
+
+  <section id="agents" class="section" aria-label="Our agents">
+    <h2>Meet our agents</h2>
+    <div id="agent-grid" class="grid grid-agents"></div>
+  </section>
+
+  <section id="contact" class="section" aria-label="Contact us">
+    <h2>Contact us or book a visit</h2>
+    <form id="visitForm" class="card form-narrow" novalidate>
+      <div class="field"><label for="v-name">Full name</label><input id="v-name" required></div>
+      <div class="field"><label for="v-email">Email</label><input id="v-email" type="email" required></div>
+      <div class="field"><label for="v-phone">Phone</label><input id="v-phone" type="tel" placeholder="03xx-xxxxxxx" required></div>
+      <div class="field"><label for="v-prop">Property of interest</label><select id="v-prop"></select></div>
+      <div class="field"><label for="v-date">Preferred visit date</label><input id="v-date" type="date" required></div>
+      <div class="field"><label for="v-msg">Message (optional)</label><textarea id="v-msg" rows="3"></textarea></div>
+      <p class="error-text" id="v-error" hidden></p>
+      <button class="btn btn-primary" type="submit">Request visit</button>
+      <p class="muted small">Demo site — requests are saved in this browser only (localStorage).</p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">Terra &amp; Key — demo real-estate front end. Listing images are placeholders; replace them with your own photos.</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
