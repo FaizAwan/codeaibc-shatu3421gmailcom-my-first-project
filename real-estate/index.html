@@ -56,9 +56,9 @@
   <section id="contact" class="section" aria-label="Contact us">
     <h2>Contact us or book a visit</h2>
     <form id="visitForm" class="card form-narrow" novalidate>
-      <div class="field"><label for="v-name">Full name</label><input id="v-name" required></div>
-      <div class="field"><label for="v-email">Email</label><input id="v-email" type="email" required></div>
-      <div class="field"><label for="v-phone">Phone</label><input id="v-phone" type="tel" placeholder="03xx-xxxxxxx" required></div>
+      <div class="field"><label for="v-name">Full name</label><input id="v-name" required autocomplete="name"></div>
+      <div class="field"><label for="v-email">Email</label><input id="v-email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="v-phone">Phone</label><input id="v-phone" type="tel" placeholder="03xx-xxxxxxx" required autocomplete="tel"></div>
       <div class="field"><label for="v-prop">Property of interest</label><select id="v-prop"></select></div>
       <div class="field"><label for="v-date">Preferred visit date</label><input id="v-date" type="date" required></div>
       <div class="field"><label for="v-msg">Message (optional)</label><textarea id="v-msg" rows="3"></textarea></div>
@@ -73,6 +73,7 @@
   <div class="container">Terra &amp; Key — demo real-estate front end. Listing images are placeholders; replace them with your own photos.</div>
 </footer>
 
+<script src="js/ui.js"></script>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
 </body>

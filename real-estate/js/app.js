@@ -1,23 +1,5 @@
-/* Listings page: filters, cards, agents, visit-request form */
-function el(tag, attrs={}, children=[]){
-  const n = document.createElement(tag);
-  Object.entries(attrs).forEach(([k,v])=>{
-    if(k==='class') n.className=v;
-    else if(k==='text') n.textContent=v;
-    else if(k.startsWith('on')) n.addEventListener(k.slice(2), v);
-    else n.setAttribute(k, v);
-  });
-  children.forEach(c => n.append(c));
-  return n;
-}
-
-function toast(msg, isError){
-  let t = document.querySelector('.toast');
-  if(!t){ t = el('div',{class:'toast',role:'status'}); document.body.append(t); }
-  t.textContent = msg; t.classList.toggle('error', !!isError);
-  clearTimeout(t._h); t._h = setTimeout(()=> t.remove(), 3200);
-}
-
+/* Listings page: filters, cards, agents, visit-request form.
+   el, elNS, toast and todayISO come from ui.js. */
 function propMedia(p, extraClass){
   const m = MEDIA[p.type];
   return el('div',{class:'prop-media ' + m.cls + (extraClass ? ' '+extraClass : ''), 'aria-hidden':'true'},[
@@ -25,14 +7,6 @@ function propMedia(p, extraClass){
     elNS('svg',{viewBox:'0 0 24 24', fill:'none', stroke:'#fff', 'stroke-width':'1.6'},
       [elNS('path',{d:m.icon})])
   ]);
-}
-
-/* small helper for SVG elements (el() is for HTML) */
-function elNS(tag, attrs={}, children=[]){
-  const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
-  Object.entries(attrs).forEach(([k,v])=> n.setAttribute(k,v));
-  children.forEach(c => n.append(c));
-  return n;
 }
 
 function propCard(p){
@@ -128,6 +102,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   renderListings();
 
+  document.getElementById('v-date').min = todayISO();
+
   document.getElementById('visitForm').addEventListener('submit', e => {
     e.preventDefault();
     const err = document.getElementById('v-error');
@@ -141,6 +117,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
       err.textContent = 'Please enter a valid email address.';
       err.hidden = false; toast('Invalid email', true); return;
+    }
+    if(date < todayISO()){
+      err.textContent = 'Please choose today or a future date.';
+      err.hidden = false; toast('Visit date is in the past', true); return;
     }
     try{
       saveVisit({name, email, phone, propertyId:Number(get('v-prop')), date, message:get('v-msg'), status:'Requested'});

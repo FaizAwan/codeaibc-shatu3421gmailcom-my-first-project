@@ -1,30 +1,8 @@
-/* Property detail page: reads ?id=, renders gallery, specs, agent, booking form */
-function el(tag, attrs={}, children=[]){
-  const n = document.createElement(tag);
-  Object.entries(attrs).forEach(([k,v])=>{
-    if(k==='class') n.className=v;
-    else if(k==='text') n.textContent=v;
-    else if(k.startsWith('on')) n.addEventListener(k.slice(2), v);
-    else n.setAttribute(k, v);
-  });
-  children.forEach(c => n.append(c));
-  return n;
-}
-function elNS(tag, attrs={}, children=[]){
-  const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
-  Object.entries(attrs).forEach(([k,v])=> n.setAttribute(k,v));
-  children.forEach(c => n.append(c));
-  return n;
-}
-function toast(msg, isError){
-  let t = document.querySelector('.toast');
-  if(!t){ t = el('div',{class:'toast',role:'status'}); document.body.append(t); }
-  t.textContent = msg; t.classList.toggle('error', !!isError);
-  clearTimeout(t._h); t._h = setTimeout(()=> t.remove(), 3200);
-}
-function mediaBlock(p){
+/* Property detail page: reads ?id=, renders gallery, specs, agent, booking form.
+   el, elNS, toast and todayISO come from ui.js. */
+function mediaBlock(p, extraClass){
   const m = MEDIA[p.type];
-  return el('div',{class:'prop-media ' + m.cls, 'aria-hidden':'true'},[
+  return el('div',{class:'prop-media ' + m.cls + (extraClass ? ' '+extraClass : ''), 'aria-hidden':'true'},[
     el('span',{class:'badge', text:p.type}),
     elNS('svg',{viewBox:'0 0 24 24', fill:'none', stroke:'#fff','stroke-width':'1.6'},[elNS('path',{d:m.icon})])
   ]);
@@ -62,13 +40,19 @@ document.addEventListener('DOMContentLoaded', () => {
     ]),
     el('p',{class:'prop-price', text:money(p.price)})
   ]);
-  const gallery = el('div',{class:'gallery'},[mediaBlock(p), mediaBlock(p)]);
+
+  /* Second tile is a labelled "more photos" placeholder, not a duplicate */
+  const gallery = el('div',{class:'gallery'},[
+    mediaBlock(p),
+    el('div',{class:'prop-media ph-more','aria-hidden':'true'},[
+      el('span',{class:'badge', text:'More photos coming soon'})
+    ])
+  ]);
 
   const specList = el('ul',{class:'spec-list'});
   specs.forEach(([k,v]) => specList.append(el('li',{},[el('span',{class:'k',text:k}), el('span',{class:'v',text:String(v)})])));
 
-  const feats = el('ul',{},[]);
-  feats.className = '';
+  const feats = el('ul',{class:'features'});
   p.features.forEach(f => feats.append(el('li',{text:f})));
 
   const left = el('div',{},[
@@ -96,10 +80,10 @@ document.addEventListener('DOMContentLoaded', () => {
     ]),
     el('h3',{text:'Book a visit'}),
     el('form',{id:'visitForm', novalidate:'novalidate'},[
-      el('div',{class:'field'},[el('label',{for:'v-name',text:'Full name'}), el('input',{id:'v-name'})]),
-      el('div',{class:'field'},[el('label',{for:'v-email',text:'Email'}), el('input',{id:'v-email', type:'email'})]),
-      el('div',{class:'field'},[el('label',{for:'v-phone',text:'Phone'}), el('input',{id:'v-phone', type:'tel'})]),
-      el('div',{class:'field'},[el('label',{for:'v-date',text:'Visit date'}), el('input',{id:'v-date', type:'date'})]),
+      el('div',{class:'field'},[el('label',{for:'v-name',text:'Full name'}), el('input',{id:'v-name', required:'required', autocomplete:'name'})]),
+      el('div',{class:'field'},[el('label',{for:'v-email',text:'Email'}), el('input',{id:'v-email', type:'email', required:'required', autocomplete:'email'})]),
+      el('div',{class:'field'},[el('label',{for:'v-phone',text:'Phone'}), el('input',{id:'v-phone', type:'tel', required:'required', autocomplete:'tel'})]),
+      el('div',{class:'field'},[el('label',{for:'v-date',text:'Visit date'}), el('input',{id:'v-date', type:'date', required:'required', min:todayISO()})]),
       el('p',{class:'error-text', id:'v-error', hidden:'hidden'}),
       el('button',{class:'btn btn-primary', type:'submit', text:'Request visit'}),
       el('p',{class:'muted small', text:'Demo — saved in this browser only.'})
@@ -111,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
   agentCard.querySelector('#visitForm').addEventListener('submit', e => {
     e.preventDefault();
     const form = e.target;
-    const val = id => form.querySelector('#'+id).value.trim();
+    const val = id2 => form.querySelector('#'+id2).value.trim();
     const err = form.querySelector('#v-error');
     const name = val('v-name'), email = val('v-email'), phone = val('v-phone'), date = val('v-date');
     err.hidden = true;
@@ -122,6 +106,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
       err.textContent = 'Please enter a valid email.'; err.hidden = false;
       toast('Invalid email', true); return;
+    }
+    if(date < todayISO()){
+      err.textContent = 'Please choose today or a future date.'; err.hidden = false;
+      toast('Visit date is in the past', true); return;
     }
     try{
       saveVisit({name, email, phone, propertyId:p.id, date, message:'Requested from property page', status:'Requested'});

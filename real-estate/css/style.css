@@ -47,6 +47,9 @@ input,select,textarea{width:100%;min-height:44px;padding:var(--sp-2) var(--sp-3)
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
 .form-narrow{max-width:560px}
 .error-text{color:var(--error);font-size:.85rem;min-height:1em}
+/* features list on the detail page */
+.features{padding-left:1.2em;margin:0 0 var(--sp-4)}
+.features li{margin-bottom:var(--sp-1)}
 /* listing card */
 .prop{display:flex;flex-direction:column;overflow:hidden;padding:0;transition:transform .2s ease-out,box-shadow .2s ease-out}
 .prop:hover{transform:translateY(-3px);box-shadow:0 6px 12px rgba(38,32,26,.1),0 16px 36px rgba(38,32,26,.1)}
@@ -63,6 +66,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 .ph-apartment{background:linear-gradient(135deg,#cfd8dc,#9aa7ad)}
 .ph-plot{background:linear-gradient(135deg,#d9e4c8,#a8bd8a)}
 .ph-villa{background:linear-gradient(135deg,#f0d9b5,#c98d4e)}
+.ph-more{background:repeating-linear-gradient(45deg,#efe6da,#efe6da 12px,#e6d9c8 12px,#e6d9c8 24px)}
 /* detail page */
 .detail-head{display:flex;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap;align-items:flex-end;margin-bottom:var(--sp-4)}
 .gallery{display:grid;gap:var(--sp-2);grid-template-columns:2fr 1fr;margin-bottom:var(--sp-6)}
